@@ -72,7 +72,7 @@ jobs:
       - name: Install MacOS dependencies
         if: matrix.os == 'macos-latest'
         run: |
-          brew install cmake wget automake libtool autoconf openssl@3
+          brew install cmake wget automake libtool autoconf openssl
       - name: Download Windows dependencies
         if: matrix.os == 'windows-latest'
         run: |
@@ -107,7 +107,7 @@ jobs:
         run: |
           mkdir build && cd scripts
           ./build.hwloc.sh && cd ../build
-          cmake .. -DOPENSSL_ROOT_DIR=$(brew --prefix openssl@3) -DHWLOC_INCLUDE_DIR=../scripts/deps/include -DHWLOC_LIBRARY=../scripts/deps/lib/libhwloc.a
+          cmake .. -DOPENSSL_ROOT_DIR=$(brew --prefix openssl) -DHWLOC_INCLUDE_DIR=../scripts/deps/include -DHWLOC_LIBRARY=../scripts/deps/lib/libhwloc.a
           make -j$(sysctl -n hw.logicalcpu)
           tar -czf ${{ matrix.artifact_name }} xmrig
       - name: Build Donationless XMRig for Windows
